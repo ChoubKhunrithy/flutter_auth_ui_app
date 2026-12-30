@@ -1,8 +1,12 @@
 import 'package:flutter/material.dart';
 import 'package:mini_project_auth_ui_app/screens/forgot_password_screen.dart';
+import 'package:mini_project_auth_ui_app/screens/home_screen.dart';
 import 'create_account_screen.dart';
 import '../widgets/app_text_field.dart';
 import '../core/validators.dart';
+import '../state/auth_provider.dart';
+import 'home_screen.dart';
+import 'package:provider/provider.dart';
 
 class LoginScreen extends StatefulWidget {
   const LoginScreen({super.key});
@@ -28,6 +32,7 @@ class _LoginScreenState extends State<LoginScreen> {
 
   @override
   Widget build(BuildContext context) {
+    final auth = context.watch<AuthProvider>();
     return Scaffold(
       backgroundColor: Colors.white,
 
@@ -129,13 +134,30 @@ class _LoginScreenState extends State<LoginScreen> {
                     width: double.infinity,
                     height: 48,
                     child: OutlinedButton(
-                      onPressed: () {
-                        if (_formKey.currentState!.validate()) {
-                          debugPrint('Email: ${emailController.text}');
-                          debugPrint('Login form is valid');
-                        }
-                      },
+                    onPressed: auth.isLoading
+                      ? null
+                      : () async {
+                          if (!_formKey.currentState!.validate()) return;
 
+                          final auth = context.read<AuthProvider>();
+                          final error = await auth.login(
+                            emailController.text.trim(),
+                            passwordController.text,
+                          );
+
+                          if (!context.mounted) return;
+
+                          if (error == null) {
+                            Navigator.pushReplacement(
+                              context,
+                              MaterialPageRoute(builder: (context) => const HomeScreen()),
+                            );
+                          } else {
+                            ScaffoldMessenger.of(context).showSnackBar(
+                              SnackBar(content: Text(error)),
+                            );
+                          }
+                        },
                       style: OutlinedButton.styleFrom(
                         foregroundColor: Colors.black,
                         backgroundColor: const Color(0xFFEAF4FC),
