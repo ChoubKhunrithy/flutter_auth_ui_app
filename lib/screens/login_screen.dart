@@ -1,5 +1,5 @@
-
 import 'package:flutter/material.dart';
+import 'package:mini_project_auth_ui_app/screens/forgot_password_screen.dart';
 import 'create_account_screen.dart';
 import '../widgets/app_text_field.dart';
 import '../core/validators.dart';
@@ -34,10 +34,7 @@ class _LoginScreenState extends State<LoginScreen> {
       body: SafeArea(
         child: Center(
           child: SingleChildScrollView(
-            padding: const EdgeInsets.symmetric(
-              horizontal: 25,
-              vertical: 30,
-            ),
+            padding: const EdgeInsets.symmetric(horizontal: 25, vertical: 30),
 
             child: Form(
               key: _formKey,
@@ -45,24 +42,17 @@ class _LoginScreenState extends State<LoginScreen> {
               child: Column(
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
-
                   // Welcome text
                   const Text(
                     'Welcome back',
-                    style: TextStyle(
-                      fontSize: 28,
-                      fontWeight: FontWeight.bold,
-                    ),
+                    style: TextStyle(fontSize: 28, fontWeight: FontWeight.bold),
                   ),
 
                   const SizedBox(height: 8),
 
                   const Text(
                     'Log in to continue',
-                    style: TextStyle(
-                      fontSize: 15,
-                      color: Colors.grey,
-                    ),
+                    style: TextStyle(fontSize: 15, color: Colors.grey),
                   ),
 
                   const SizedBox(height: 35),
@@ -70,9 +60,7 @@ class _LoginScreenState extends State<LoginScreen> {
                   // Email
                   const Text(
                     'Email',
-                    style: TextStyle(
-                      fontWeight: FontWeight.w600,
-                    ),
+                    style: TextStyle(fontWeight: FontWeight.w600),
                   ),
 
                   const SizedBox(height: 8),
@@ -89,9 +77,7 @@ class _LoginScreenState extends State<LoginScreen> {
                   // Password
                   const Text(
                     'Password',
-                    style: TextStyle(
-                      fontWeight: FontWeight.w600,
-                    ),
+                    style: TextStyle(fontWeight: FontWeight.w600),
                   ),
 
                   const SizedBox(height: 8),
@@ -121,13 +107,17 @@ class _LoginScreenState extends State<LoginScreen> {
                     alignment: Alignment.centerRight,
                     child: TextButton(
                       onPressed: () {
+                        Navigator.push(
+                          context,
+                          MaterialPageRoute(
+                            builder: (context) => const ForgotPasswordScreen(),
+                          ),
+                        );
                         // Navigate to Forgot Password later
                       },
                       child: const Text(
                         'Forgot password?',
-                        style: TextStyle(
-                          color: Colors.black87,
-                        ),
+                        style: TextStyle(color: Colors.black87),
                       ),
                     ),
                   ),
@@ -160,9 +150,7 @@ class _LoginScreenState extends State<LoginScreen> {
 
                       child: const Text(
                         'Log in',
-                        style: TextStyle(
-                          fontWeight: FontWeight.bold,
-                        ),
+                        style: TextStyle(fontWeight: FontWeight.bold),
                       ),
                     ),
                   ),
@@ -181,8 +169,9 @@ class _LoginScreenState extends State<LoginScreen> {
                             Navigator.push(
                               context,
                               MaterialPageRoute(
-                                builder: (context) => const CreateAccountScreen(),
-                                ),
+                                builder: (context) =>
+                                    const CreateAccountScreen(),
+                              ),
                             );
                           },
                           child: const Text(
