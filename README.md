@@ -1,3 +1,19 @@
-# mini_project_auth_ui_app
+# Flutter Auth UI App
 
-A new Flutter project.
+Mini project: Login, Create account, Home, Forgot password, Enter code, New password។ គ្មាន backend ពិតទេ។
+
+## ក្រុម
+- Choub Khunrithy
+- Khim Sivngech
+- Ly Rosa
+
+## របៀប run
+```bash
+flutter pub get
+flutter run
+```
+
+## គណនីសាកល្បង
+- Email: demo@example.com
+- Password: Password123
+- Code: 123456
