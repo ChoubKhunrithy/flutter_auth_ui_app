@@ -1,5 +1,6 @@
 
 import 'package:flutter/material.dart';
+import 'create_account_screen.dart';
 import '../widgets/app_text_field.dart';
 import '../core/validators.dart';
 
@@ -177,7 +178,12 @@ class _LoginScreenState extends State<LoginScreen> {
 
                         GestureDetector(
                           onTap: () {
-                            // Navigate to Create Account later
+                            Navigator.push(
+                              context,
+                              MaterialPageRoute(
+                                builder: (context) => const CreateAccountScreen(),
+                                ),
+                            );
                           },
                           child: const Text(
                             'Create account',
