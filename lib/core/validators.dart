@@ -24,7 +24,15 @@ class AppValidators {
     return null;
   }
 
-  // Password validation
+  // Full name validation (required, supports Khmer and Unicode characters)
+  static String? fullName(String? value) {
+    if (value == null || value.trim().isEmpty) {
+      return 'Please enter your full name';
+    }
+    return null;
+  }
+
+  // Password validation (min 8 chars, must include both letters and numbers)
   static String? password(String? value) {
     if (value == null || value.isEmpty) {
       return 'Please enter your password';
@@ -32,6 +40,11 @@ class AppValidators {
 
     if (value.length < 8) {
       return 'Password must be at least 8 characters';
+    }
+
+    if (!RegExp(r'[a-zA-Z]').hasMatch(value) ||
+        !RegExp(r'[0-9]').hasMatch(value)) {
+      return 'Password must contain both letters and numbers';
     }
 
     return null;
@@ -53,13 +66,13 @@ class AppValidators {
     return null;
   }
 
-  // Verification code
+  // Verification code (6 digits)
   static String? verificationCode(String? value) {
-    if (value == null || value.isEmpty) {
+    if (value == null || value.trim().isEmpty) {
       return 'Please enter the code';
     }
 
-    if (!RegExp(r'^\d{6}$').hasMatch(value)) {
+    if (!RegExp(r'^\d{6}$').hasMatch(value.trim())) {
       return 'Code must contain 6 digits';
     }
 
